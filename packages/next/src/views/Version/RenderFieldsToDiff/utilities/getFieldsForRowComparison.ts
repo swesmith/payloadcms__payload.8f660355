@@ -41,20 +41,6 @@ export function getFieldsForRowComparison({
       : baseVersionField.fields
   } else if (field.type === 'blocks') {
     if (valueToRow?.blockType === valueFromRow?.blockType) {
-      const matchedBlock: ClientBlock =
-        config?.blocksMap?.[valueToRow?.blockType] ??
-        (((('blocks' in field || 'blockReferences' in field) &&
-          (field.blockReferences ?? field.blocks)?.find(
-            (block) => typeof block !== 'string' && block.slug === valueToRow?.blockType,
-          )) || {
-          fields: [],
-        }) as ClientBlock)
-
-      fields = matchedBlock.fields
-      versionFields = baseVersionField.rows?.length
-        ? baseVersionField.rows[row]
-        : baseVersionField.fields
-    } else {
       const matchedVersionBlock =
         config?.blocksMap?.[valueToRow?.blockType] ??
         (((('blocks' in field || 'blockReferences' in field) &&
@@ -79,6 +65,20 @@ export function getFieldsForRowComparison({
       )
 
       // buildVersionFields already merged the fields of the version and comparison rows together
+      versionFields = baseVersionField.rows?.length
+        ? baseVersionField.rows[row]
+        : baseVersionField.fields
+    } else {
+      const matchedBlock: ClientBlock =
+        config?.blocksMap?.[valueToRow?.blockType] ??
+        (((('blocks' in field || 'blockReferences' in field) &&
+          (field.blockReferences ?? field.blocks)?.find(
+            (block) => typeof block !== 'string' && block.slug === valueToRow?.blockType,
+          )) || {
+          fields: [],
+        }) as ClientBlock)
+
+      fields = matchedBlock.fields
       versionFields = baseVersionField.rows?.length
         ? baseVersionField.rows[row]
         : baseVersionField.fields
