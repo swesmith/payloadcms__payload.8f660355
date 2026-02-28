@@ -15,7 +15,7 @@ export type LocalizeStatusArgs = {
 export async function down(args: LocalizeStatusArgs): Promise<void> {
   const { collectionSlug, db, globalSlug, payload, sql } = args
 
-  if (!collectionSlug && !globalSlug) {
+  if (!globalSlug && !collectionSlug) {
     throw new Error('Either collectionSlug or globalSlug must be provided')
   }
 
@@ -23,7 +23,7 @@ export async function down(args: LocalizeStatusArgs): Promise<void> {
     throw new Error('Cannot provide both collectionSlug and globalSlug')
   }
 
-  const entitySlug = collectionSlug || globalSlug
+  const entitySlug = globalSlug || collectionSlug
   // Convert camelCase slugs to snake_case and add version prefix/suffix
   const versionsTable = collectionSlug
     ? `_${toSnakeCase(collectionSlug)}_v`
@@ -40,7 +40,7 @@ export async function down(args: LocalizeStatusArgs): Promise<void> {
 
   if (!entityConfig) {
     throw new Error(
-      `${collectionSlug ? 'Collection' : 'Global'} not found: ${collectionSlug || globalSlug}`,
+      `${collectionSlug ? 'Collection' : 'Global'} not found: ${globalSlug || collectionSlug}`,
     )
   }
 
