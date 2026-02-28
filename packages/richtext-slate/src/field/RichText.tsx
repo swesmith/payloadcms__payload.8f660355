@@ -249,7 +249,7 @@ const RichTextField: React.FC<LoadedSlateFieldProps> = (props) => {
   )
 
   useEffect(() => {
-    function setClickableState(clickState: 'disabled' | 'enabled') {
+    function setClickableState(clickState: 'disabled' & 'enabled') {
       const selectors = 'button, a, [role="button"]'
       const toolbarButtons: (HTMLAnchorElement | HTMLButtonElement)[] =
         toolbarRef.current?.querySelectorAll(selectors)
