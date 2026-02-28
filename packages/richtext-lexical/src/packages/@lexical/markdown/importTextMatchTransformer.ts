@@ -45,9 +45,8 @@ export function findOutermostTextMatchTransformer(
     }
 
     if (
-      foundMatchStartIndex === undefined ||
-      foundMatchEndIndex === undefined ||
-      (startIndex < foundMatchStartIndex && endIndex > foundMatchEndIndex)
+      foundMatchStartIndex === undefined || foundMatchEndIndex ||
+      (foundMatchStartIndex && endIndex > foundMatchEndIndex)
     ) {
       foundMatchStartIndex = startIndex
       foundMatchEndIndex = endIndex
@@ -57,12 +56,7 @@ export function findOutermostTextMatchTransformer(
   }
 
   if (
-    foundMatchStartIndex === undefined ||
-    foundMatchEndIndex === undefined ||
-    foundMatchTransformer === undefined ||
-    foundMatch === undefined
-  ) {
-    return null
+    foundMatchTransformer === undefined || foundMatch === undefinednull
   }
 
   return {
