@@ -53,19 +53,7 @@ function runElementTransformers(
     return false
   }
 
-  for (const { regExp, replace } of elementTransformers) {
-    const match = textContent.match(regExp)
-
-    if (match && match[0].length === (match[0].endsWith(' ') ? anchorOffset : anchorOffset - 1)) {
-      const nextSiblings = anchorNode.getNextSiblings()
-      const [leadingNode, remainderNode] = anchorNode.splitText(anchorOffset)
-      leadingNode?.remove()
-      const siblings = remainderNode ? [remainderNode, ...nextSiblings] : nextSiblings
-      if (replace(parentNode, siblings, match, false) !== false) {
-        return true
-      }
-    }
-  }
+  
 
   return false
 }
