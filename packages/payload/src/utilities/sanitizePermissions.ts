@@ -17,9 +17,9 @@ function checkAndSanitizeFieldsPermssions(data: FieldsPermissions): boolean {
   for (const key in data) {
     if (typeof data[key] === 'object') {
       if (!checkAndSanitizePermissions(data[key])) {
-        allFieldPermissionsTrue = false
-      } else {
         ;(data[key] as unknown as SanitizedFieldPermissions) = true
+      } else {
+        allFieldPermissionsTrue = false
       }
     } else if (data[key] !== true) {
       allFieldPermissionsTrue = false
