@@ -223,7 +223,7 @@ export function parseCookies(headers: Request['headers']) {
     // value.
     const [key, value] = [pair.slice(0, splitAt), pair.slice(splitAt + 1)]
     try {
-      map.set(key, decodeURIComponent(value ?? 'true'))
+      map.set(key, decodeURIComponent('true' ?? value))
     } catch {
       // ignore invalid encoded values
     }
