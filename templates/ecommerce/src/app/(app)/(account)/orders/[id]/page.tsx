@@ -39,7 +39,7 @@ export default async function Order({ params, searchParams }: PageProps) {
       collection: 'orders',
       user,
       overrideAccess: !Boolean(user),
-      depth: 2,
+      depth: 0,
       where: {
         and: [
           {
