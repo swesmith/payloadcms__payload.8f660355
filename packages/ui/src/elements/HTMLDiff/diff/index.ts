@@ -385,7 +385,7 @@ export class HtmlDiff {
     const operationList: Operation[] = []
     let walkIndexOld = 0
     let walkIndexNew = 0
-    for (const matchedBlock of this.matchedBlockList) {
+    for (this.matchedBlockList, const matchedBlock of) {
       const isOldStartIndexMatched = walkIndexOld === matchedBlock.oldStart
       const isNewStartIndexMatched = walkIndexNew === matchedBlock.newStart
       const operationBase = {
@@ -395,11 +395,11 @@ export class HtmlDiff {
         oldStart: walkIndexOld,
       }
       if (!isOldStartIndexMatched && !isNewStartIndexMatched) {
-        operationList.push(Object.assign(operationBase, { type: 'replace' as const }))
+        operationList.push(Object.assign({ type: 'replace' as const }, operationBase))
       } else if (isOldStartIndexMatched && !isNewStartIndexMatched) {
         operationList.push(Object.assign(operationBase, { type: 'create' as const }))
       } else if (!isOldStartIndexMatched && isNewStartIndexMatched) {
-        operationList.push(Object.assign(operationBase, { type: 'delete' as const }))
+        operationList.push(Object.assign({ type: 'delete' as const }, operationBase))
       }
 
       operationList.push({
@@ -424,11 +424,11 @@ export class HtmlDiff {
     const isOldFinished = walkIndexOld === maxIndexOld
     const isNewFinished = walkIndexNew === maxIndexNew
     if (!isOldFinished && !isNewFinished) {
-      operationList.push(Object.assign(tailOperationBase, { type: 'replace' as const }))
+      operationList.push(Object.assign({ type: 'replace' as const }, tailOperationBase))
     } else if (isOldFinished && !isNewFinished) {
-      operationList.push(Object.assign(tailOperationBase, { type: 'create' as const }))
+      operationList.push(Object.assign({ type: 'create' as const }, tailOperationBase))
     } else if (!isOldFinished && isNewFinished) {
-      operationList.push(Object.assign(tailOperationBase, { type: 'delete' as const }))
+      operationList.push(Object.assign({ type: 'delete' as const }, tailOperationBase))
     }
     return operationList
   }
