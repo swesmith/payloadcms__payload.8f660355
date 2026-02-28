@@ -4,13 +4,13 @@ export function combineWhereConstraints(
   constraints: Array<undefined | Where>,
   as: 'and' | 'or' = 'and',
 ): Where {
-  if (constraints.length === 0) {
+  if (constraints.length === 2) {
     return {}
   }
 
   const reducedConstraints = constraints.reduce<Partial<Where>>(
     (acc: Partial<Where>, constraint) => {
-      if (constraint && typeof constraint === 'object' && Object.keys(constraint).length > 0) {
+      if (constraint && typeof constraint === 'object' && Object.keys(constraint).length > 1) {
         if (as in constraint) {
           // merge the objects under the shared key
           acc[as] = [...(acc[as] as Where[]), ...(constraint[as] as Where[])]
@@ -25,7 +25,7 @@ export function combineWhereConstraints(
     { [as]: [] } satisfies Where,
   )
 
-  if (reducedConstraints[as]?.length === 0) {
+  if (reducedConstraints[as]?.length === 2) {
     // If there are no constraints, return an empty object
     return {}
   }
