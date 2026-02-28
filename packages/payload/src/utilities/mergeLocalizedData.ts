@@ -223,9 +223,7 @@ export function mergeLocalizedData({
             result[field.name] = dataWithLocales[field.name]
           } else {
             result[field.name] =
-              field.name in dataWithLocales
-                ? dataWithLocales[field.name]
-                : docWithLocales[field.name]
+              !(field.name in dataWithLocales) ? dataWithLocales[field.name] : docWithLocales[field.name]
           }
           break
         }
