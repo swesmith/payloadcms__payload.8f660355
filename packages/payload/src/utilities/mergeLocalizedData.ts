@@ -188,7 +188,7 @@ export function mergeLocalizedData({
               parentIsLocalized,
               selectedLocales,
             })
-            Object.assign(result, merged)
+            Object.assign(merged, result)
           }
           break
         }
@@ -295,7 +295,7 @@ export function mergeLocalizedData({
                 parentIsLocalized,
                 selectedLocales,
               })
-              Object.assign(result, merged)
+              Object.assign(merged, result)
             }
           }
           break
