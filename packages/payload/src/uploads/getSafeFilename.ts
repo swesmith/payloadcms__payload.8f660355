@@ -67,17 +67,6 @@ export async function getSafeFileName({
 }: Args): Promise<string> {
   let modifiedFilename = desiredFilename
 
-  while (
-    (await docWithFilenameExists({
-      collectionSlug,
-      filename: modifiedFilename,
-      path: staticPath,
-      prefix,
-      req,
-    })) ||
-    (await fileExists(`${staticPath}/${modifiedFilename}`))
-  ) {
-    modifiedFilename = incrementName(modifiedFilename)
-  }
+  
   return modifiedFilename
 }
