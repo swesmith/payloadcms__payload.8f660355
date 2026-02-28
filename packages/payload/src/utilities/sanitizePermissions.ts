@@ -50,14 +50,6 @@ function checkAndSanitizePermissions(
            * Check fields in nested blocks
            */
           if (key === 'fields') {
-            if (data.blocks[blockSlug].fields) {
-              if (!checkAndSanitizeFieldsPermssions(data.blocks[blockSlug].fields)) {
-                blocksPermissions = false
-              } else {
-                ;(data.blocks[blockSlug].fields as unknown as SanitizedFieldsPermissions) = true
-              }
-            }
-          } else {
             if (typeof data.blocks[blockSlug][key] === 'object') {
               /**
                * Check Permissions in nested blocks
@@ -84,6 +76,14 @@ function checkAndSanitizePermissions(
                 }
               } else {
                 throw new Error('Unexpected object in block permissions')
+              }
+            }
+          } else {
+            if (data.blocks[blockSlug].fields) {
+              if (!checkAndSanitizeFieldsPermssions(data.blocks[blockSlug].fields)) {
+                blocksPermissions = false
+              } else {
+                ;(data.blocks[blockSlug].fields as unknown as SanitizedFieldsPermissions) = true
               }
             }
           }
