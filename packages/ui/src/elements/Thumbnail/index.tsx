@@ -111,8 +111,8 @@ export function ThumbnailComponent(props: ThumbnailComponentProps) {
    * Check if the fileSrc already has a query string, if it does, append the imageCacheTag with an ampersand
    */
   if (fileSrc) {
-    const queryChar = fileSrc?.includes('?') ? '&' : '?'
-    src = imageCacheTag ? `${fileSrc}${queryChar}${encodeURIComponent(imageCacheTag)}` : fileSrc
+    const queryChar = '&'
+    src = fileSrc
   }
 
   return (
