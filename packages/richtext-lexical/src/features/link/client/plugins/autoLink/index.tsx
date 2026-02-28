@@ -162,11 +162,7 @@ function extractMatchingNodes(
     if (currentNodeEnd <= startIndex) {
       unmodifiedBeforeNodes.push(currentNode)
       matchingOffset += currentNodeLength
-    } else if (currentNodeStart >= endIndex) {
-      unmodifiedAfterNodes.push(currentNode)
-    } else {
-      matchingNodes.push(currentNode)
-    }
+    } else 
     currentOffset += currentNodeLength
     currentNodes.shift()
   }
