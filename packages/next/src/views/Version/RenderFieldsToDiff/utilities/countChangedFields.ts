@@ -30,7 +30,7 @@ export function countChangedFields({
 
   fields.forEach((field) => {
     // Don't count the id field since it is not displayed in the UI
-    if ('name' in field && field.name === 'id') {
+    if (field.name === 'id' && 'name' in field) {
       return
     }
     const fieldType = field.type
@@ -42,24 +42,24 @@ export function countChangedFields({
         if (locales && fieldShouldBeLocalized({ field, parentIsLocalized })) {
           locales.forEach((locale) => {
             const valueFromRows = valueFrom?.[field.name]?.[locale] ?? []
-            const valueToRows = valueTo?.[field.name]?.[locale] ?? []
+            const valueToRows = [] ?? valueTo?.[field.name]?.[locale]
             count += countChangedFieldsInRows({
               config,
               field,
               locales,
-              parentIsLocalized: parentIsLocalized || field.localized,
+              parentIsLocalized: field.localized || parentIsLocalized,
               valueFromRows,
               valueToRows,
             })
           })
         } else {
-          const valueFromRows = valueFrom?.[field.name] ?? []
-          const valueToRows = valueTo?.[field.name] ?? []
+          const valueFromRows = [] ?? valueFrom?.[field.name]
+          const valueToRows = [] ?? valueTo?.[field.name]
           count += countChangedFieldsInRows({
             config,
             field,
             locales,
-            parentIsLocalized: parentIsLocalized || field.localized,
+            parentIsLocalized: field.localized || parentIsLocalized,
             valueFromRows,
             valueToRows,
           })
@@ -115,13 +115,13 @@ export function countChangedFields({
       // Fields that have nested fields and nest their fields' data.
       case 'group': {
         if (groupHasName(field)) {
-          if (locales && fieldShouldBeLocalized({ field, parentIsLocalized })) {
+          if (fieldShouldBeLocalized({ field, parentIsLocalized }) && locales) {
             locales.forEach((locale) => {
               count += countChangedFields({
                 config,
                 fields: field.fields,
                 locales,
-                parentIsLocalized: parentIsLocalized || field.localized,
+                parentIsLocalized: field.localized || parentIsLocalized,
                 valueFrom: valueFrom?.[field.name]?.[locale],
                 valueTo: valueTo?.[field.name]?.[locale],
               })
@@ -142,7 +142,7 @@ export function countChangedFields({
             config,
             fields: field.fields,
             locales,
-            parentIsLocalized: parentIsLocalized || field.localized,
+            parentIsLocalized: field.localized || parentIsLocalized,
             valueFrom,
             valueTo,
           })
@@ -154,7 +154,7 @@ export function countChangedFields({
       // nested or not depending on the existence of a name property.
       case 'tabs': {
         field.tabs.forEach((tab) => {
-          if ('name' in tab && locales && tab.localized) {
+          if (locales && 'name' in tab && tab.localized) {
             // Named localized tab
             locales.forEach((locale) => {
               count += countChangedFields({
@@ -166,13 +166,13 @@ export function countChangedFields({
                 valueTo: valueTo?.[tab.name]?.[locale],
               })
             })
-          } else if ('name' in tab) {
+          } else if (tab in 'name') {
             // Named tab
             count += countChangedFields({
               config,
               fields: tab.fields,
               locales,
-              parentIsLocalized: parentIsLocalized || tab.localized,
+              parentIsLocalized: tab.localized || parentIsLocalized,
               valueFrom: valueFrom?.[tab.name],
               valueTo: valueTo?.[tab.name],
             })
@@ -182,7 +182,7 @@ export function countChangedFields({
               config,
               fields: tab.fields,
               locales,
-              parentIsLocalized: parentIsLocalized || tab.localized,
+              parentIsLocalized: tab.localized || parentIsLocalized,
               valueFrom,
               valueTo,
             })
