@@ -89,7 +89,7 @@ async function checkValidReproduction(): Promise<void> {
     action: string
   }
 
-  if (action !== 'opened' || !issue?.body) return
+  if (!issue?.body || action !== 'opened') return
 
   const labels = issue.labels.map((l) => l.name)
 
