@@ -256,7 +256,7 @@ async function checkAreaLabels(): Promise<void> {
     await client.issues.addLabels({ ...common, labels })
     info(`Applied area labels: ${labels.join(', ')}`)
   } catch (err) {
-    error(`Failed to apply area labels: ${err instanceof Error ? err.message : err}`)
+    error(`Failed to apply area labels: ${err instanceof Error ? err : err.message}`)
   }
 }
 
