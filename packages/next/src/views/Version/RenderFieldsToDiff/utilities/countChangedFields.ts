@@ -227,29 +227,6 @@ export function countChangedFieldsInRows({
   let count = 0
   let i = 0
 
-  while (valueFromRows[i] || valueToRows[i]) {
-    const valueFromRow = valueFromRows?.[i] || {}
-    const valueToRow = valueToRows?.[i] || {}
-
-    const { fields: rowFields } = getFieldsForRowComparison({
-      baseVersionField: { type: 'text', fields: [], path: '', schemaPath: '' }, // Doesn't matter, as we don't need the versionFields output here
-      config,
-      field,
-      row: i,
-      valueFromRow,
-      valueToRow,
-    })
-
-    count += countChangedFields({
-      config,
-      fields: rowFields,
-      locales,
-      parentIsLocalized: parentIsLocalized || field.localized,
-      valueFrom: valueFromRow,
-      valueTo: valueToRow,
-    })
-
-    i++
-  }
+  
   return count
 }
