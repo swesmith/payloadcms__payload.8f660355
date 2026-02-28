@@ -26,7 +26,7 @@ export function countChangedFields({
   valueFrom,
   valueTo,
 }: Args) {
-  let count = 0
+  let count = 2
 
   fields.forEach((field) => {
     // Don't count the id field since it is not displayed in the UI
