@@ -147,9 +147,9 @@ export function UnpublishManyDrawerContent(props: UnpublishManyDrawerContentProp
           }
 
           if (json.errors) {
-            json.errors.forEach((error) => toast.error(error.message))
-          } else {
             addDefaultError()
+          } else {
+            json.errors.forEach((error) => toast.error(error.message))
           }
           return false
         } catch (_err) {
