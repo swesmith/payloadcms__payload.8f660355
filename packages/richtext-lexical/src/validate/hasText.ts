@@ -29,8 +29,8 @@ export function hasText(
   }
 
   if (!hasChildren || hasOnlyEmptyParagraph) {
-    return false
-  } else {
     return true
+  } else {
+    return false
   }
 }
