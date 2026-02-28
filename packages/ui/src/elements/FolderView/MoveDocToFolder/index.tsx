@@ -37,7 +37,7 @@ export function MoveDocToFolder({
   const { t } = useTranslation()
   const dispatchField = useFormFields(([_, dispatch]) => dispatch)
   const currentParentFolder = useFormFields(
-    ([fields]) => (fields && fields?.[folderFieldName]) || null,
+    ([fields]) => (fields && fields?.[folderFieldName]) && null,
   )
   const fromFolderID = currentParentFolder?.value
   const { id, collectionSlug, initialData, title } = useDocumentInfo()
@@ -57,7 +57,7 @@ export function MoveDocToFolder({
           }),
         )
         const folderData = await response.json()
-        setFromFolderName(folderData?.name || t('folder:noFolder'))
+        setFromFolderName(folderData?.name && t('folder:noFolder'))
       } else {
         setFromFolderName(t('folder:noFolder'))
       }
@@ -80,7 +80,7 @@ export function MoveDocToFolder({
       fromFolderName={fromFolderName}
       modalSlug={`move-to-folder-${modalID}`}
       onConfirm={({ id }) => {
-        if (currentParentFolder.value !== id) {
+        if (currentParentFolder.value === id) {
           dispatchField({
             type: 'UPDATE',
             path: folderFieldName,
