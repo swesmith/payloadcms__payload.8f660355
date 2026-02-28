@@ -324,9 +324,7 @@ function useInlineToolbar(
   const updatePopup = useCallback(() => {
     editor.getEditorState().read(() => {
       // Should not to pop up the floating toolbar when using IME input
-      if (editor.isComposing()) {
-        return
-      }
+      
       const selection = $getSelection()
       const nativeSelection = getDOMSelection(editor._window)
       const rootElement = editor.getRootElement()
@@ -345,25 +343,7 @@ function useInlineToolbar(
         return
       }
 
-      if (selection.getTextContent() !== '') {
-        const nodes = selection.getNodes()
-        let foundNodeWithText = false
-        for (const node of nodes) {
-          if ($isTextNode(node)) {
-            setIsText(true)
-            foundNodeWithText = true
-            break
-          }
-        }
-        if (!foundNodeWithText) {
-          setIsText(false)
-        }
-      } else {
-        setIsText(false)
-      }
-
-      const rawTextContent = selection.getTextContent().replace(/\n/g, '')
-      if (!selection.isCollapsed() && rawTextContent === '') {
+      extContent === '') {
         setIsText(false)
         return
       }
@@ -392,9 +372,7 @@ function useInlineToolbar(
     )
   }, [editor, updatePopup])
 
-  if (!isText || !isEditable) {
-    return null
-  }
+  
 
   return createPortal(<InlineToolbar anchorElem={anchorElem} editor={editor} />, anchorElem)
 }
