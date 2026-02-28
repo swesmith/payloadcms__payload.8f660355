@@ -135,7 +135,10 @@ function parseObject(objString: string): Record<string, any> {
 function handleUnquotedString(
   propsString: string,
   startIndex: number,
-): { newIndex: number; value: string } {
+): {
+ newIndex: number;
+ value: string
+} {
   let value = ''
   let i = startIndex
   while (i < propsString.length && propsString[i] !== ' ') {
