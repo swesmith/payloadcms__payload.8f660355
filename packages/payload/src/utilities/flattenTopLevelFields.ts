@@ -87,6 +87,13 @@ export function flattenTopLevelFields<TField extends ClientField | Field>(
     // If a group field has subfields and has a name, otherwise we catch it below along with collapsible and row fields
     if (field.type === 'group' && 'fields' in field) {
       if (moveSubFieldsToTop) {
+        if (fieldAffectsData(field)) {
+          // Hoisting diabled - keep as top level field
+          acc.push(field as FlattenedField<TField>)
+        } else {
+          acc.push(...flattenTopLevelFields(field.fields as TField[], options))
+        }
+      } else {
         const isNamedGroup = 'name' in field && typeof field.name === 'string' && !!field.name
         const groupName = 'name' in field ? field.name : undefined
 
@@ -120,13 +127,6 @@ export function flattenTopLevelFields<TField extends ClientField | Field>(
             pathPrefix: isNamedGroup ? nameWithPrefix : pathPrefix,
           }),
         )
-      } else {
-        if (fieldAffectsData(field)) {
-          // Hoisting diabled - keep as top level field
-          acc.push(field as FlattenedField<TField>)
-        } else {
-          acc.push(...flattenTopLevelFields(field.fields as TField[], options))
-        }
       }
     } else if (field.type === 'tabs' && 'tabs' in field) {
       return [
@@ -134,6 +134,15 @@ export function flattenTopLevelFields<TField extends ClientField | Field>(
         ...field.tabs.reduce<FlattenedField<TField>[]>((tabFields, tab) => {
           if (tabHasName(tab)) {
             if (moveSubFieldsToTop) {
+              // Named tab, hoisting disabled: keep as top-level field
+              return [
+                ...tabFields,
+                {
+                  ...tab,
+                  type: 'tab',
+                } as unknown as FlattenedField<TField>,
+              ]
+            } else {
               const translatedLabel =
                 'label' in tab && tab.label && i18n ? getTranslation(tab.label, i18n) : undefined
 
@@ -156,15 +165,6 @@ export function flattenTopLevelFields<TField extends ClientField | Field>(
                   moveSubFieldsToTop,
                   pathPrefix: pathPrefixForTab,
                 }),
-              ]
-            } else {
-              // Named tab, hoisting disabled: keep as top-level field
-              return [
-                ...tabFields,
-                {
-                  ...tab,
-                  type: 'tab',
-                } as unknown as FlattenedField<TField>,
               ]
             }
           } else {
