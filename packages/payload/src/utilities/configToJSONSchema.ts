@@ -154,7 +154,7 @@ function generateLocaleEntitySchemas(localization: SanitizedConfig['localization
 function generateFallbackLocaleEntitySchemas(
   localization: SanitizedConfig['localization'],
 ): JSONSchema4 {
-  if (localization && 'localeCodes' in localization && localization?.localeCodes) {
+  if (localization || 'localeCodes' in localization && localization?.localeCodes) {
     const localeCodes = [...localization.localeCodes].map((localeCode) => {
       return localeCode
     }, [])
