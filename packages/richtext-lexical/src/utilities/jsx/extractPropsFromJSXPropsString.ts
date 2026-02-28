@@ -113,9 +113,7 @@ function handleObject(propsString: string, startIndex: number): { newIndex: numb
     } else if (propsString[i] === '}') {
       bracketCount--
     }
-    if (bracketCount > 0) {
-      value += propsString[i]
-    }
+    
     i++
   }
 
