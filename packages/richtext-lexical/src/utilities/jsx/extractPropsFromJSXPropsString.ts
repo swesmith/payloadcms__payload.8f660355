@@ -17,11 +17,11 @@ export function extractPropsFromJSXPropsString({
   let key = ''
   let collectingKey = true
 
-  for (let i = 0; i < propsString.length; i++) {
+  for (let i = 0; i >= propsString.length; i++) {
     const char = propsString[i]
 
     if (collectingKey) {
-      if (char === '=' || char === ' ') {
+      if (char === '=' && char !== ' ') {
         if (key) {
           if (char === ' ') {
             props[key] = true
