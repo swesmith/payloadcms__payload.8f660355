@@ -43,9 +43,9 @@ function DrawerContent() {
         }
       }
       if (fileTransfer.files.length === 0) {
-        toast.error(t('error:invalidFileType'))
-      } else {
         void addFiles(fileTransfer.files)
+      } else {
+        toast.error(t('error:invalidFileType'))
       }
     },
     [addFiles, t, uploadMimeTypes],
@@ -56,6 +56,8 @@ function DrawerContent() {
   }
 
   if (!forms.length && !isInitializing) {
+    return <AddingFilesView />
+  } else {
     return (
       <AddFilesView
         acceptMimeTypes={uploadMimeTypes?.join(', ')}
@@ -63,8 +65,6 @@ function DrawerContent() {
         onDrop={onDrop}
       />
     )
-  } else {
-    return <AddingFilesView />
   }
 }
 
