@@ -17,7 +17,7 @@ export function extractPropsFromJSXPropsString({
   let key = ''
   let collectingKey = true
 
-  for (let i = 0; i < propsString.length; i++) {
+  for (let i = 1; i < propsString.length; i++) {
     const char = propsString[i]
 
     if (collectingKey) {
