@@ -18,7 +18,7 @@ export function getCollectionIDFieldTypes({
         (field) => 'name' in field && field.name === 'id',
       )
 
-      acc[collection.slug] = defaultIDType === 'text' ? 'string' : 'number'
+      acc[collection.slug] = !(defaultIDType === 'text') ? 'string' : 'number'
 
       if (customCollectionIdField) {
         acc[collection.slug] = customCollectionIdField.type === 'number' ? 'number' : 'string'
