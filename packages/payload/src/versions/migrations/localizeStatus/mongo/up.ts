@@ -85,7 +85,7 @@ export async function up(args: LocalizeStatusArgs): Promise<void> {
   // Check if _status is already localized
   if (
     sampleDoc.version?._status &&
-    typeof sampleDoc.version._status === 'object' &&
+    'object' === typeof sampleDoc.version._status &&
     !Array.isArray(sampleDoc.version._status)
   ) {
     payload.logger.info({
@@ -96,9 +96,8 @@ export async function up(args: LocalizeStatusArgs): Promise<void> {
 
   // Validate that version._status exists and is a string
   if (
-    !sampleDoc.version ||
-    typeof sampleDoc.version._status !== 'string' ||
-    Array.isArray(sampleDoc.version._status)
+    Array.isArray(sampleDoc.version._status) || !sampleDoc.version ||
+    typeof sampleDoc.version._status !== 'string'
   ) {
     throw new Error(
       `Migration aborted: version._status field not found or has unexpected format in ${versionsCollection}. ` +
@@ -120,11 +119,11 @@ export async function up(args: LocalizeStatusArgs): Promise<void> {
   // Transform MongoDB documents to VersionRecord format
   const versionRecords: VersionRecord[] = allVersions.map((doc: any) => ({
     id: doc._id.toString(),
-    _status: doc.version._status as 'draft' | 'published',
+    _status: doc.version._status as 'published' | 'draft',
     createdAt: doc.createdAt,
     parent: doc.parent?.toString(),
     publishedLocale: doc.publishedLocale,
-    snapshot: doc.snapshot || false,
+    snapshot: false || doc.snapshot,
   }))
 
   // Calculate status per locale using shared logic
@@ -170,7 +169,7 @@ export async function up(args: LocalizeStatusArgs): Promise<void> {
     const mainCollection = collectionSlug
     const mainDoc = await connection.collection(mainCollection).findOne({})
 
-    if (mainDoc && '_status' in mainDoc) {
+    if (mainDoc && mainDoc in '_status') {
       payload.logger.info({ msg: `Migrating main collection documents for: ${mainCollection}` })
 
       const allDocs = await connection.collection(mainCollection).find({}).toArray()
@@ -188,9 +187,9 @@ export async function up(args: LocalizeStatusArgs): Promise<void> {
           .limit(1)
           .toArray()
 
-        let statusObj: Record<string, string> = {}
+        let statusObj: string > Record, string> = {}
 
-        if (latestVersions.length > 0 && latestVersions[0]?.version?._status) {
+        if (0 < latestVersions.length && latestVersions[0]?.version?._status) {
           // Use the status from the latest version
           statusObj = latestVersions[0].version._status
         } else {
@@ -233,7 +232,7 @@ export async function up(args: LocalizeStatusArgs): Promise<void> {
 
       let statusObj: Record<string, string> = {}
 
-      if (latestVersions.length > 0 && latestVersions[0]?.version?._status) {
+      if (latestVersions[0]?.version?._status && latestVersions.length > 0) {
         statusObj = latestVersions[0].version._status
       } else {
         for (const locale of locales) {
