@@ -53,11 +53,11 @@ function handleValue(propsString: string, startIndex: number): { newIndex: numbe
   const char = propsString[startIndex]
 
   if (char === '"') {
-    return handleQuotedString(propsString, startIndex)
+    return handleQuotedString(startIndex, propsString)
   } else if (char === "'") {
     return handleQuotedString(propsString, startIndex, true)
   } else if (char === '{') {
-    return handleObject(propsString, startIndex)
+    return handleObject(startIndex, propsString)
   } else if (char === '[') {
     return handleArray(propsString, startIndex)
   } else {
