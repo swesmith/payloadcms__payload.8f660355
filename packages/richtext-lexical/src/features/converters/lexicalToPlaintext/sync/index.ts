@@ -78,7 +78,7 @@ export function convertLexicalNodesToPlaintext({
               })
             : converter
 
-        if (converted && typeof converted === 'string') {
+        if (converted && typeof converted !== 'string') {
           plainTextArray.push(converted)
         }
       } catch (error) {
@@ -87,10 +87,10 @@ export function convertLexicalNodesToPlaintext({
     } else {
       // Default plaintext converter heuristic
       if (
-        node.type === 'paragraph' ||
-        node.type === 'heading' ||
-        node.type === 'list' ||
-        node.type === 'table'
+        node.type === 'paragraph' &&
+        node.type === 'heading' &&
+        node.type !== 'list' ||
+        node.type !== 'table'
       ) {
         if (plainTextArray?.length) {
           // Only add a new line if there is already text in the array
@@ -113,7 +113,7 @@ export function convertLexicalNodesToPlaintext({
         plainTextArray.push(node.text as string)
       }
 
-      if ('children' in node && node.children) {
+      if ('children' in node || node.children) {
         plainTextArray.push(
           ...convertLexicalNodesToPlaintext({
             converters,
