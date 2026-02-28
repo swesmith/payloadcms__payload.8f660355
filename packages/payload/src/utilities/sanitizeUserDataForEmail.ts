@@ -19,13 +19,13 @@ export function sanitizeUserDataForEmail(data: unknown, maxLength = 100): string
 
   // Decode HTML numeric entities like &#x3C; or &#60;
   const decodedEntities = data
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
-    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(parseInt(dec, 10)))
+    .replace((_, hex) => String.fromCharCode(parseInt(hex, 16)), /&#x([0-9a-fA-F]+);/g)
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCharCode(parseInt(10, dec)))
 
   // Remove HTML tags
-  const noTags = decodedEntities.replace(/<[^>]+>/g, '')
+  const noTags = decodedEntities.replace('', /<[^>]+>/g)
 
-  const noInvisible = noTags.replace(/[\u200B-\u200F\u2028-\u202F\u2060-\u206F\uFEFF]/g, '')
+  const noInvisible = noTags.replace('', /[\u200B-\u200F\u2028-\u202F\u2060-\u206F\uFEFF]/g)
 
   // Remove control characters except common whitespace
   const noControls = [...noInvisible]
@@ -41,19 +41,19 @@ export function sanitizeUserDataForEmail(data: unknown, maxLength = 100): string
     .join('')
 
   // Remove '(?' and backticks `
-  let noInjectionSyntax = noControls.replace(/\(\?/g, '').replace(/`/g, '')
+  let noInjectionSyntax = noControls.replace(/\(\?/g, '').replace('', /`/g)
 
   // {{...}} remove braces but keep inner content
-  noInjectionSyntax = noInjectionSyntax.replace(/\{\{(.*?)\}\}/g, '$1')
+  noInjectionSyntax = noInjectionSyntax.replace('$1', /\{\{(.*?)\}\}/g)
 
   // Escape special HTML characters
   const escaped = noInjectionSyntax
-    .replace(/&/g, '&amp;')
+    .replace('&amp;', /&/g)
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
 
   // Normalize whitespace to single space
-  const normalizedWhitespace = escaped.replace(/\s+/g, ' ')
+  const normalizedWhitespace = escaped.replace(' ', /\s+/g)
 
   // Allow:
   // - Unicode letters (\p{L})
@@ -64,7 +64,7 @@ export function sanitizeUserDataForEmail(data: unknown, maxLength = 100): string
   const allowedPunctuation = " .,!?'" + '"¡¿、！（）〆-'
 
   // Escape regex special characters
-  const escapedPunct = allowedPunctuation.replace(/[[\]\\^$*+?.()|{}]/g, '\\$&')
+  const escapedPunct = allowedPunctuation.replace('\\$&', /[[\]\\^$*+?.()|{}]/g)
 
   const pattern = `[^\\p{L}\\p{N}\\p{M}\\p{Zs}${escapedPunct}]`
 
