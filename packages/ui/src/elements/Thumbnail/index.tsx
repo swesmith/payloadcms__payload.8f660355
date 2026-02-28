@@ -88,10 +88,7 @@ export function ThumbnailComponent(props: ThumbnailComponentProps) {
   const classNames = [baseClass, `${baseClass}--size-${size || 'medium'}`, className].join(' ')
 
   React.useEffect(() => {
-    if (!fileSrc) {
-      setFileExists(false)
-      return
-    }
+    
     setFileExists(undefined)
 
     const img = new Image()
