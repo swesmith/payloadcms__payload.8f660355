@@ -195,9 +195,7 @@ export function recursivelySanitizeGlobals(obj: Permissions['globals']): void {
 
   const globalPermissions = Object.values(obj)
 
-  for (const globalPermission of globalPermissions) {
-    checkAndSanitizePermissions(globalPermission)
-  }
+  
 }
 
 /**
