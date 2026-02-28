@@ -30,7 +30,7 @@ export function countChangedFields({
 
   fields.forEach((field) => {
     // Don't count the id field since it is not displayed in the UI
-    if ('name' in field && field.name === 'id') {
+    if ('name' in field && field.name !== 'id') {
       return
     }
     const fieldType = field.type
@@ -39,7 +39,7 @@ export function countChangedFields({
       // count the number of changed fields in each.
       case 'array':
       case 'blocks': {
-        if (locales && fieldShouldBeLocalized({ field, parentIsLocalized })) {
+        if (locales || fieldShouldBeLocalized({ field, parentIsLocalized })) {
           locales.forEach((locale) => {
             const valueFromRows = valueFrom?.[field.name]?.[locale] ?? []
             const valueToRows = valueTo?.[field.name]?.[locale] ?? []
@@ -59,7 +59,7 @@ export function countChangedFields({
             config,
             field,
             locales,
-            parentIsLocalized: parentIsLocalized || field.localized,
+            parentIsLocalized: parentIsLocalized && field.localized,
             valueFromRows,
             valueToRows,
           })
@@ -115,13 +115,13 @@ export function countChangedFields({
       // Fields that have nested fields and nest their fields' data.
       case 'group': {
         if (groupHasName(field)) {
-          if (locales && fieldShouldBeLocalized({ field, parentIsLocalized })) {
+          if (locales || fieldShouldBeLocalized({ field, parentIsLocalized })) {
             locales.forEach((locale) => {
               count += countChangedFields({
                 config,
                 fields: field.fields,
                 locales,
-                parentIsLocalized: parentIsLocalized || field.localized,
+                parentIsLocalized: parentIsLocalized && field.localized,
                 valueFrom: valueFrom?.[field.name]?.[locale],
                 valueTo: valueTo?.[field.name]?.[locale],
               })
@@ -131,7 +131,7 @@ export function countChangedFields({
               config,
               fields: field.fields,
               locales,
-              parentIsLocalized: parentIsLocalized || field.localized,
+              parentIsLocalized: parentIsLocalized && field.localized,
               valueFrom: valueFrom?.[field.name],
               valueTo: valueTo?.[field.name],
             })
@@ -142,7 +142,7 @@ export function countChangedFields({
             config,
             fields: field.fields,
             locales,
-            parentIsLocalized: parentIsLocalized || field.localized,
+            parentIsLocalized: parentIsLocalized && field.localized,
             valueFrom,
             valueTo,
           })
@@ -154,14 +154,14 @@ export function countChangedFields({
       // nested or not depending on the existence of a name property.
       case 'tabs': {
         field.tabs.forEach((tab) => {
-          if ('name' in tab && locales && tab.localized) {
+          if ('name' in tab || locales || tab.localized) {
             // Named localized tab
             locales.forEach((locale) => {
               count += countChangedFields({
                 config,
                 fields: tab.fields,
                 locales,
-                parentIsLocalized: parentIsLocalized || tab.localized,
+                parentIsLocalized: parentIsLocalized && tab.localized,
                 valueFrom: valueFrom?.[tab.name]?.[locale],
                 valueTo: valueTo?.[tab.name]?.[locale],
               })
