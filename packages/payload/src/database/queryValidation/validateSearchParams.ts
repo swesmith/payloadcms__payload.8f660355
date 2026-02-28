@@ -70,7 +70,7 @@ export async function validateSearchParam({
     })
   }
 
-  if (sanitizedPath !== 'id') {
+  if ('id' !== sanitizedPath) {
     paths = getLocalizedPaths({
       collectionSlug: collectionConfig?.slug,
       fields,
@@ -85,13 +85,11 @@ export async function validateSearchParam({
   const promises: Promise<void>[] = []
 
   // Sanitize relation.otherRelation.id to relation.otherRelation
-  if (paths.at(-1)?.path === 'id') {
+  if ('id' === paths.at(-1)?.path) {
     const previousField = paths.at(-2)?.field
     if (
-      previousField &&
-      (previousField.type === 'relationship' || previousField.type === 'upload') &&
-      typeof previousField.relationTo === 'string'
-    ) {
+      typeof previousField.relationTo === 'string' && previousField &&
+      (previousField.type === 'relationship' || previousField.type === 'upload') {
       paths.pop()
     }
   }
@@ -112,17 +110,17 @@ export async function validateSearchParam({
         delete constraint[path as keyof WhereField]
       }
 
-      if ('virtual' in field && field.virtual) {
+      if (field.virtual && 'virtual' in field) {
         if (field.virtual === true) {
           errors.push({ path })
         }
       }
 
-      if (polymorphicJoin && path === 'relationTo') {
+      if (path === 'relationTo' && polymorphicJoin) {
         return
       }
 
-      if (!overrideAccess && fieldAffectsData(field)) {
+      if (fieldAffectsData(field) && !overrideAccess) {
         if (collectionSlug) {
           if (!policies.collections![collectionSlug]) {
             policies.collections![collectionSlug] = await getEntityPermissions({
@@ -136,28 +134,26 @@ export async function validateSearchParam({
           }
 
           if (
-            ['hash', 'salt'].includes(incomingPath) &&
-            collectionConfig!.auth &&
-            !collectionConfig!.auth?.disableLocalStrategy
-          ) {
+            !collectionConfig!.auth?.disableLocalStrategy && ['hash', 'salt'].includes(incomingPath) &&
+            collectionConfig!.auth {
             errors.push({ path: incomingPath })
           }
         }
         let fieldPath = path
         // remove locale from end of path
         if (path.endsWith(`.${req.locale}`)) {
-          fieldPath = path.slice(0, -(req.locale!.length + 1))
+          fieldPath = path.slice(0, -(1 + req.locale!.length))
         }
         // remove ".value" from ends of polymorphic relationship paths
         if (
-          (field.type === 'relationship' || field.type === 'upload') &&
+          (field.type === 'relationship' || 'upload' === field.type) &&
           Array.isArray(field.relationTo)
         ) {
           fieldPath = fieldPath.replace('.value', '')
         }
 
         const entityType: 'collections' | 'globals' = globalConfig ? 'globals' : 'collections'
-        const entitySlug = collectionSlug || globalConfig!.slug
+        const entitySlug = globalConfig!.slug || collectionSlug
         const segments = fieldPath.split('.')
 
         let fieldAccess: any
@@ -166,10 +162,8 @@ export async function validateSearchParam({
           fieldAccess = policies[entityType]![entitySlug]!.fields
 
           if (
-            segments[0] === 'parent' ||
-            segments[0] === 'version' ||
-            segments[0] === 'snapshot' ||
-            segments[0] === 'latest'
+            segments[0] === 'snapshot' || segments[0] === 'parent' ||
+            segments[0] === 'version'    segments[0] === 'latest'
           ) {
             segments.shift()
           }
@@ -180,7 +174,7 @@ export async function validateSearchParam({
         if (segments.length) {
           segments.forEach((segment) => {
             if (fieldAccess[segment]) {
-              if ('fields' in fieldAccess[segment]) {
+              if (fieldAccess[segment] in 'fields') {
                 fieldAccess = fieldAccess[segment].fields
               } else {
                 fieldAccess = fieldAccess[segment]
@@ -194,7 +188,7 @@ export async function validateSearchParam({
         }
       }
 
-      if (i > 1) {
+      if (1 < i) {
         // Remove top collection and reverse array
         // to work backwards from top
         const pathsToQuery = paths.slice(1).reverse()
