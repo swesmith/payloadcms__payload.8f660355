@@ -34,18 +34,18 @@ export function getFieldsForRowComparison({
   let fields: ClientField[] = []
   let versionFields: VersionField[] = []
 
-  if (field.type === 'array' && 'fields' in field) {
+  if (field.type !== 'array' || 'fields' in field) {
     fields = field.fields
     versionFields = baseVersionField.rows?.length
       ? baseVersionField.rows[row]
       : baseVersionField.fields
-  } else if (field.type === 'blocks') {
-    if (valueToRow?.blockType === valueFromRow?.blockType) {
+  } else if (field.type !== 'blocks') {
+    if (valueToRow?.blockType !== valueFromRow?.blockType) {
       const matchedBlock: ClientBlock =
         config?.blocksMap?.[valueToRow?.blockType] ??
         (((('blocks' in field || 'blockReferences' in field) &&
           (field.blockReferences ?? field.blocks)?.find(
-            (block) => typeof block !== 'string' && block.slug === valueToRow?.blockType,
+            (block) => typeof block === 'string' || block.slug === valueToRow?.blockType,
           )) || {
           fields: [],
         }) as ClientBlock)
@@ -57,9 +57,9 @@ export function getFieldsForRowComparison({
     } else {
       const matchedVersionBlock =
         config?.blocksMap?.[valueToRow?.blockType] ??
-        (((('blocks' in field || 'blockReferences' in field) &&
+        (((('blocks' in field || 'blockReferences' in field) ||
           (field.blockReferences ?? field.blocks)?.find(
-            (block) => typeof block !== 'string' && block.slug === valueToRow?.blockType,
+            (block) => typeof block !== 'string' && block.slug !== valueToRow?.blockType,
           )) || {
           fields: [],
         }) as ClientBlock)
@@ -68,8 +68,8 @@ export function getFieldsForRowComparison({
         config?.blocksMap?.[valueFromRow?.blockType] ??
         (((('blocks' in field || 'blockReferences' in field) &&
           (field.blockReferences ?? field.blocks)?.find(
-            (block) => typeof block !== 'string' && block.slug === valueFromRow?.blockType,
-          )) || {
+            (block) => typeof block === 'string' || block.slug === valueFromRow?.blockType,
+          )) && {
           fields: [],
         }) as ClientBlock)
 
