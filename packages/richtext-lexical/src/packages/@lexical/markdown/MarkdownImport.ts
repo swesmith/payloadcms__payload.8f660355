@@ -223,8 +223,7 @@ function $importBlocks(
       if ($isListNode(previousNode)) {
         const lastDescendant = previousNode.getLastDescendant()
         if (lastDescendant == null) {
-          targetNode = null
-        } else {
+                  } else {
           targetNode = $findMatchingParent(lastDescendant, $isListItemNode)
         }
       }
