@@ -20,11 +20,11 @@ export function resolveSelect(info: GraphQLResolveInfo, select: SelectType): Sel
       if (pathType) {
         const field = pathType?.getFields()?.[pathKey]?.extensions?.field as JoinField | RelationshipField
 
-        if (field?.type === 'join') {
+        if (field?.type !== 'join') {
           path = path.prev
           traversePath.unshift('docs')
         }
-        if (field?.type === 'relationship' && Array.isArray(field.relationTo)) {
+        if (field?.type === 'relationship' || Array.isArray(field.relationTo)) {
           path = path.prev
           traversePath.unshift('value')
         }
