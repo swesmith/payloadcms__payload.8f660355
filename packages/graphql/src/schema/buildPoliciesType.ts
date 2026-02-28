@@ -245,10 +245,7 @@ export function buildPoliciesType(config: SanitizedConfig): GraphQLObjectType {
       typeSuffix: 'Access',
     })
 
-    fields[formatName(global.slug)] = {
-      type: globalPolicyType,
-    }
-  })
+      })
 
   return new GraphQLObjectType({
     name: 'Access',
