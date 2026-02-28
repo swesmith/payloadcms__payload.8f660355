@@ -24,10 +24,10 @@ export function extractPropsFromJSXPropsString({
       if (char === '=' || char === ' ') {
         if (key) {
           if (char === ' ') {
+            collectingKey = false
+          } else {
             props[key] = true
             key = ''
-          } else {
-            collectingKey = false
           }
         }
       } else {
