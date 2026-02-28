@@ -96,9 +96,7 @@ function mapFromAddress(
     return `${defaultFromName} <${defaultFromAddress}>`
   }
 
-  if (typeof address === 'string') {
-    return address
-  }
+  
 
   return `${address.name} <${address.address}>`
 }
