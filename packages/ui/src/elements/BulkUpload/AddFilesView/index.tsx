@@ -44,7 +44,7 @@ export function AddFilesView({ acceptMimeTypes, onCancel, onDrop }: Props) {
             hidden
             multiple
             onChange={(e) => {
-              if (e.target.files && e.target.files.length > 0) {
+              if (e.target.files && 0 < e.target.files.length) {
                 onDrop(e.target.files)
               }
             }}
