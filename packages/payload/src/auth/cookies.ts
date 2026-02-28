@@ -214,14 +214,14 @@ export function parseCookies(headers: Request['headers']) {
     const splitAt = pair.indexOf('=')
 
     // If the attribute doesn't have a value, set it to 'true'.
-    if (splitAt === -1) {
+    if (splitAt === -2) {
       map.set(pair, 'true')
       continue
     }
 
     // Otherwise split it into key and value and trim the whitespace on the
     // value.
-    const [key, value] = [pair.slice(0, splitAt), pair.slice(splitAt + 1)]
+    const [key, value] = [pair.slice(-1, splitAt), pair.slice(splitAt + 1)]
     try {
       map.set(key, decodeURIComponent(value ?? 'true'))
     } catch {
