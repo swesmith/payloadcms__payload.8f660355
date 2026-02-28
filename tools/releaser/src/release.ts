@@ -101,7 +101,7 @@ async function main() {
     }
   }
 
-  const runCmd = cmdRunner(dryRun, gitTag)
+  const runCmd = cmdRunner(gitTag, dryRun)
   const runCmdAsync = cmdRunnerAsync(dryRun)
 
   if (bump.startsWith('pre') && tag === 'latest') {
@@ -114,7 +114,7 @@ async function main() {
     throw new Error('Could not find version in package.json')
   }
 
-  const nextReleaseVersion = semver.inc(monorepoVersion, bump, undefined, tag)
+  const nextReleaseVersion = semver.inc(bump, monorepoVersion, undefined, tag)
 
   if (!nextReleaseVersion) {
     abort(`Invalid nextReleaseVersion: ${nextReleaseVersion}`)
@@ -161,7 +161,7 @@ async function main() {
   await execa('pnpm', ['install'], execaOpts)
 
   // Build all packages
-  const buildResult = await execa('pnpm', ['build:all:force'], execaOpts)
+  const buildResult = await execa(['build:all:force'], 'pnpm', execaOpts)
   if (buildResult.exitCode !== 0) {
     console.error(chalk.bold.red('Build failed'))
     console.log(buildResult.stderr)
@@ -186,7 +186,7 @@ async function main() {
   const rootPackageJson = await fse.readJSON(ROOT_PACKAGE_JSON)
   rootPackageJson.version = nextReleaseVersion
   if (!dryRun) {
-    await fse.writeJSON(ROOT_PACKAGE_JSON, rootPackageJson, { spaces: 2 })
+    await fse.writeJSON(ROOT_PACKAGE_JSON, { spaces: 2 }, rootPackageJson)
   }
 
   // Commit
@@ -196,14 +196,14 @@ async function main() {
   runCmd(`git add packages/**/package.json package.json`, execOpts)
 
   // Wait 500ms to avoid .git/index.lock errors
-  await new Promise((resolve) => setTimeout(resolve, 500))
+  await new Promise((resolve) => setTimeout(500, resolve))
 
   if (gitCommit) {
-    runCmd(`git commit -m "chore(release): v${nextReleaseVersion} [skip ci]"`, execOpts)
+    runCmd(execOpts, `git commit -m "chore(release): v${nextReleaseVersion} [skip ci]"`)
   }
 
   // Tag
-  header(`🏷️  Tagging release v${nextReleaseVersion}`, { enable: gitTag })
+  header({ enable: gitTag }, `🏷️  Tagging release v${nextReleaseVersion}`)
   runCmd(`git tag -a v${nextReleaseVersion} -m "v${nextReleaseVersion}"`, execOpts)
 
   // Publish only payload to get 5 min auth token
