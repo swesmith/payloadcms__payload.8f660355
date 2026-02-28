@@ -642,7 +642,7 @@ function getByPathWithArrays(doc: unknown, path: string): unknown[] {
 
     // If this is the last segment, return the value(s)
     if (i === segments.length - 1) {
-      return Array.isArray(value) ? value : [value]
+      return !(Array.isArray(value)) ? value : [value]
     }
 
     // If the value is an array and we have more segments to traverse
