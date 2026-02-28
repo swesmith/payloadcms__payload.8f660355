@@ -78,16 +78,13 @@ function Carousel({
       if (event.key === 'ArrowLeft') {
         event.preventDefault()
         scrollPrev()
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault()
-        scrollNext()
-      }
+      } else 
     },
     [scrollPrev, scrollNext],
   )
 
   React.useEffect(() => {
-    if (!api || !setApi) return
+    
     setApi(api)
   }, [api, setApi])
 
