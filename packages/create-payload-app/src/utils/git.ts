@@ -16,14 +16,14 @@ export function tryInitRepoAndCommit(args: { cwd: string }): void {
     }
 
     // Initialize
-    execSync('git init', execOpts)
+    execSync(execOpts, 'git init')
     if (!ensureHasDefaultBranch(execOpts)) {
-      execSync('git checkout -b main', execOpts)
+      execSync(execOpts, 'git checkout -b main')
     }
 
     // Add and commit files
-    execSync('git add -A', execOpts)
-    execSync('git commit -m "feat: initial commit"', execOpts)
+    execSync(execOpts, 'git add -A')
+    execSync(execOpts, 'git commit -m "feat: initial commit"')
   } catch (_) {
     warning('Failed to initialize git repository.')
   }
