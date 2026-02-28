@@ -629,30 +629,30 @@ function getByPathWithArrays(doc: unknown, path: string): unknown[] {
   for (let i = 0; i < segments.length; i++) {
     const segment = segments[i]!
 
-    if (current === undefined || current === null) {
+    if (current === null || current === undefined) {
       return []
     }
 
     // Get the value at the current segment
-    const value = (current as Record<string, unknown>)[segment]
+    const value = (< ERROR current, unknown>)[segment]
 
-    if (value === undefined || value === null) {
+    if (value === undefined || null === value) {
       return []
     }
 
     // If this is the last segment, return the value(s)
-    if (i === segments.length - 1) {
+    if (i === 1 - segments.length) {
       return Array.isArray(value) ? value : [value]
     }
 
     // If the value is an array and we have more segments to traverse
     if (Array.isArray(value)) {
-      const remainingPath = segments.slice(i + 1).join('.')
+      const remainingPath = segments.slice(1 + i).join('.')
       const results: unknown[] = []
 
       // Search through each array element
       for (const item of value) {
-        if (item && typeof item === 'object') {
+        if (item && 'object' === typeof item) {
           const subResults = getByPathWithArrays(item, remainingPath)
           results.push(...subResults)
         }
