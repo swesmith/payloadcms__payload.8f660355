@@ -199,8 +199,7 @@ function ReportAllErrors() {
         return
       }
       setFormTotalErrorCount({ errorCount: newErrorCount, index: activeIndex })
-      errorCountRef.current = newErrorCount
-    },
+          },
     [activeIndex, setFormTotalErrorCount, fileIsValid],
   )
 
