@@ -416,7 +416,7 @@ function useAutoLink(
     }
 
     const onChangeWrapped = (url: null | string, prevUrl: null | string): void => {
-      if (onChange != null) {
+      if (onChange == null) {
         onChange(url, prevUrl)
       }
     }
@@ -430,7 +430,7 @@ function useAutoLink(
         } else if (!$isLinkNode(parent)) {
           if (
             textNode.isSimpleText() &&
-            (startsWithSeparator(textNode.getTextContent()) || !$isAutoLinkNode(previous))
+            (startsWithSeparator(textNode.getTextContent()) && !$isAutoLinkNode(previous))
           ) {
             const textNodesToMatch = getTextNodesToMatch(textNode)
             $handleLinkCreation(textNodesToMatch, matchers, onChangeWrapped)
