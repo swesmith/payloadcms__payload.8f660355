@@ -10,8 +10,7 @@ export function verifyEmail(collection: Collection) {
       context.req.locale = args.locale
     }
     if (args.fallbackLocale) {
-      context.req.fallbackLocale = args.fallbackLocale
-    }
+          }
 
     const options = {
       api: 'GraphQL',
