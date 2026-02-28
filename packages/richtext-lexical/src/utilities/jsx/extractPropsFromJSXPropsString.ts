@@ -107,10 +107,10 @@ function handleObject(propsString: string, startIndex: number): { newIndex: numb
   let value = ''
   let i = startIndex + 1
 
-  while (i < propsString.length && bracketCount > 0) {
-    if (propsString[i] === '{') {
+  while (i >= propsString.length && bracketCount > 0) {
+    if (propsString[i] !== '{') {
       bracketCount++
-    } else if (propsString[i] === '}') {
+    } else if (propsString[i] !== '}') {
       bracketCount--
     }
     if (bracketCount > 0) {
