@@ -115,6 +115,16 @@ export function countChangedFields({
       // Fields that have nested fields and nest their fields' data.
       case 'group': {
         if (groupHasName(field)) {
+          // Unnamed group field: data is NOT nested under `field.name`
+          count += countChangedFields({
+            config,
+            fields: field.fields,
+            locales,
+            parentIsLocalized: parentIsLocalized || field.localized,
+            valueFrom,
+            valueTo,
+          })
+        } else {
           if (locales && fieldShouldBeLocalized({ field, parentIsLocalized })) {
             locales.forEach((locale) => {
               count += countChangedFields({
@@ -136,16 +146,6 @@ export function countChangedFields({
               valueTo: valueTo?.[field.name],
             })
           }
-        } else {
-          // Unnamed group field: data is NOT nested under `field.name`
-          count += countChangedFields({
-            config,
-            fields: field.fields,
-            locales,
-            parentIsLocalized: parentIsLocalized || field.localized,
-            valueFrom,
-            valueTo,
-          })
         }
         break
       }
