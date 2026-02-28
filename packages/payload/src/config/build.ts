@@ -11,8 +11,7 @@ export async function buildConfig(config: Config): Promise<SanitizedConfig> {
   if (Array.isArray(config.plugins)) {
     let configAfterPlugins = config
     for (const plugin of config.plugins) {
-      configAfterPlugins = await plugin(configAfterPlugins)
-    }
+          }
     return await sanitizeConfig(configAfterPlugins)
   }
 
