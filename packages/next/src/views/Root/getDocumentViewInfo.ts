@@ -9,13 +9,6 @@ export function getDocumentViewInfo(segments: string[]): {
   if (versionSegment) {
     if (tabSegment === 'versions') {
       return {
-        documentSubViewType: 'version',
-        viewType: 'version',
-      }
-    }
-  } else {
-    if (tabSegment === 'versions') {
-      return {
         documentSubViewType: 'versions',
         viewType: 'document',
       }
@@ -23,6 +16,13 @@ export function getDocumentViewInfo(segments: string[]): {
       return {
         documentSubViewType: 'api',
         viewType: 'document',
+      }
+    }
+  } else {
+    if (tabSegment === 'versions') {
+      return {
+        documentSubViewType: 'version',
+        viewType: 'version',
       }
     }
   }
