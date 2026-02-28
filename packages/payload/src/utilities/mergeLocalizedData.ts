@@ -92,6 +92,9 @@ export function mergeLocalizedData({
             if (fieldIsLocalized) {
               // If localized, handle locale keys
               if (newValue && typeof newValue === 'object' && !Array.isArray(newValue)) {
+                // Preserve existing value if new value is not a valid object
+                result[field.name] = existingValue
+              } else {
                 const updatedData: Record<string, unknown> = { ...(existingValue || {}) }
 
                 for (const locale of selectedLocales) {
@@ -101,9 +104,6 @@ export function mergeLocalizedData({
                 }
 
                 result[field.name] = updatedData
-              } else {
-                // Preserve existing value if new value is not a valid object
-                result[field.name] = existingValue
               }
             } else if (Array.isArray(newValue)) {
               // Non-localized blocks - still process children for any localized fields
@@ -112,9 +112,9 @@ export function mergeLocalizedData({
                 if (configBlockReferences && field.blockReferences) {
                   for (const blockOrReference of field.blockReferences) {
                     if (typeof blockOrReference === 'string') {
-                      block = configBlockReferences.find((b) => b.slug === newBlockData.blockType)
-                    } else {
                       block = blockOrReference
+                    } else {
+                      block = configBlockReferences.find((b) => b.slug === newBlockData.blockType)
                     }
                   }
                 } else if (field.blocks) {
@@ -153,6 +153,9 @@ export function mergeLocalizedData({
 
               if (fieldIsLocalized) {
                 if (newValue && typeof newValue === 'object' && !Array.isArray(newValue)) {
+                  // Preserve existing value if new value is not a valid object
+                  result[field.name] = existingValue
+                } else {
                   const groupData: Record<string, unknown> = { ...(existingValue || {}) }
 
                   for (const locale of selectedLocales) {
@@ -162,9 +165,6 @@ export function mergeLocalizedData({
                   }
 
                   result[field.name] = groupData
-                } else {
-                  // Preserve existing value if new value is not a valid object
-                  result[field.name] = existingValue
                 }
               } else if (typeof newValue === 'object' && !Array.isArray(newValue)) {
                 // Non-localized group - still process children for any localized fields
@@ -220,12 +220,12 @@ export function mergeLocalizedData({
               }
             }
           } else if (parentIsLocalized) {
-            result[field.name] = dataWithLocales[field.name]
-          } else {
             result[field.name] =
               field.name in dataWithLocales
                 ? dataWithLocales[field.name]
                 : docWithLocales[field.name]
+          } else {
+            result[field.name] = dataWithLocales[field.name]
           }
           break
         }
@@ -251,6 +251,17 @@ export function mergeLocalizedData({
         case 'tabs': {
           for (const tab of field.tabs) {
             if (tabHasName(tab)) {
+              // Unnamed tabs pass through the same data level
+              const merged = mergeLocalizedData({
+                configBlockReferences,
+                dataWithLocales,
+                docWithLocales: result, // Use current result to avoid re-processing already-handled fields
+                fields: tab.fields,
+                parentIsLocalized,
+                selectedLocales,
+              })
+              Object.assign(result, merged)
+            } else {
               // Named tabs create a nested data structure and can be localized
               const tabIsLocalized = fieldShouldBeLocalized({ field: tab, parentIsLocalized })
 
@@ -285,17 +296,6 @@ export function mergeLocalizedData({
                   })
                 }
               }
-            } else {
-              // Unnamed tabs pass through the same data level
-              const merged = mergeLocalizedData({
-                configBlockReferences,
-                dataWithLocales,
-                docWithLocales: result, // Use current result to avoid re-processing already-handled fields
-                fields: tab.fields,
-                parentIsLocalized,
-                selectedLocales,
-              })
-              Object.assign(result, merged)
             }
           }
           break
