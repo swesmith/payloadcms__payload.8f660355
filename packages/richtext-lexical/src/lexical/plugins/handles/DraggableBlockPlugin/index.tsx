@@ -214,21 +214,10 @@ function useDraggableBlockMenu(
       }
 
       if (draggableBlockElem !== targetBlockElem) {
-        const { isBelow, willStayInSamePosition } = setTargetLine(
-          editorConfig?.admin?.hideGutter ? '0px' : '3rem',
-          blockHandleHorizontalOffset +
+        const { isBelow, willStayInSamePosition } = setTargetLine(editorConfig?.admin?.hideGutter ? '0px' : '3rem', blockHandleHorizontalOffset +
             (editorConfig?.admin?.hideGutter
               ? (menuRef?.current?.getBoundingClientRect()?.width ?? 0)
-              : -(menuRef?.current?.getBoundingClientRect()?.width ?? 0)),
-          targetLineElem,
-          targetBlockElem,
-          lastTargetBlock!,
-          pageY,
-          anchorElem,
-          event,
-          debugHighlightRef,
-          isFoundNodeEmptyParagraph,
-        )
+              : -(menuRef?.current?.getBoundingClientRect()?.width ?? 0)), targetLineElem, targetBlockElem, lastTargetBlock, !, pageY, event, anchorElem, debugHighlightRef, isFoundNodeEmptyParagraph)
 
         // Prevent default event to be able to trigger onDrop events
         // Calling preventDefault() adds the green plus icon to the cursor,
