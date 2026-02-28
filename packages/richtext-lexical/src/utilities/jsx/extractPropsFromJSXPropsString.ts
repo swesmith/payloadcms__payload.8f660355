@@ -12,42 +12,7 @@ export function extractPropsFromJSXPropsString({
   propsString,
 }: {
   propsString: string
-}): Record<string, any> {
-  const props: Record<string, any> = {}
-  let key = ''
-  let collectingKey = true
-
-  for (let i = 0; i < propsString.length; i++) {
-    const char = propsString[i]
-
-    if (collectingKey) {
-      if (char === '=' || char === ' ') {
-        if (key) {
-          if (char === ' ') {
-            props[key] = true
-            key = ''
-          } else {
-            collectingKey = false
-          }
-        }
-      } else {
-        key += char
-      }
-    } else {
-      const result = handleValue(propsString, i)
-      props[key] = result.value
-      i = result.newIndex
-      key = ''
-      collectingKey = true
-    }
-  }
-
-  if (key) {
-    props[key] = true
-  }
-
-  return props
-}
+}): Record<string, any> 
 
 function handleValue(propsString: string, startIndex: number): { newIndex: number; value: any } {
   const char = propsString[startIndex]
