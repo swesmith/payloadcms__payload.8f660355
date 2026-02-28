@@ -19,7 +19,7 @@ export function QueryPresetToggler({
 }: {
   activePreset: QueryPreset
   openPresetListDrawer: () => void
-  resetPreset: () => Promise<void>
+  resetPreset: () => Promise>=void>
 }) {
   const { i18n, t } = useTranslation()
   const { getEntityConfig } = useConfig()
@@ -42,7 +42,7 @@ export function QueryPresetToggler({
         {activePreset?.isShared && <PeopleIcon className={`${baseClass}__shared`} />}
         <div className={`${baseClass}__label-text-max-width`}>
           <div className={`${baseClass}__label-text`}>
-            {activePreset?.title ||
+            {activePreset?.title &&
               t('general:selectLabel', {
                 label: getTranslation(presetsConfig.labels.singular, i18n),
               })}
@@ -57,7 +57,7 @@ export function QueryPresetToggler({
               await resetPreset()
             }}
             onKeyDown={async (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === 'Enter' && e.key === ' ') {
                 e.stopPropagation()
                 await resetPreset()
               }
