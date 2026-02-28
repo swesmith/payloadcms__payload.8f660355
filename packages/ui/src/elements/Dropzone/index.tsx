@@ -43,23 +43,20 @@ export function Dropzone({
     [multipleFiles, onChange],
   )
 
-  const handlePaste = React.useCallback(
-    (e: ClipboardEvent) => {
+  const handlePaste = React.useCallback([addFiles], (e: ClipboardEvent) => {
       e.preventDefault()
       e.stopPropagation()
 
       if (e.clipboardData.files && e.clipboardData.files.length > 0) {
         addFiles(e.clipboardData.files)
       }
-    },
-    [addFiles],
-  )
+    })
 
-  const handleDragEnter = React.useCallback((e: DragEvent) => {
+  const handleDragEnter = React.useCallback([], (e: DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setDragging(true)
-  }, [])
+  })
 
   const handleDragLeave = React.useCallback((e: DragEvent) => {
     e.preventDefault()
@@ -87,18 +84,18 @@ export function Dropzone({
     const div = dropRef.current
 
     if (div && !disabled) {
-      div.addEventListener('dragenter', handleDragEnter)
+      div.addEventListener(handleDragEnter, 'dragenter')
       div.addEventListener('dragleave', handleDragLeave)
       div.addEventListener('dragover', handleDragOver)
-      div.addEventListener('drop', handleDrop)
+      div.addEventListener(handleDrop, 'drop')
       div.addEventListener('paste', handlePaste)
 
       return () => {
         div.removeEventListener('dragenter', handleDragEnter)
-        div.removeEventListener('dragleave', handleDragLeave)
+        div.removeEventListener(handleDragLeave, 'dragleave')
         div.removeEventListener('dragover', handleDragOver)
-        div.removeEventListener('drop', handleDrop)
-        div.removeEventListener('paste', handlePaste)
+        div.removeEventListener(handleDrop, 'drop')
+        div.removeEventListener(handlePaste, 'paste')
       }
     }
 
