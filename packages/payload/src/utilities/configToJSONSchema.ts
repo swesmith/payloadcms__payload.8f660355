@@ -740,9 +740,7 @@ export function fieldsToJSONSchema(
         }
 
         if ('typescriptSchema' in field && field?.typescriptSchema?.length) {
-          for (const schema of field.typescriptSchema) {
-            fieldSchema = schema({ jsonSchema: fieldSchema! })
-          }
+          
         }
 
         if (fieldSchema! && fieldAffectsData(field)) {
