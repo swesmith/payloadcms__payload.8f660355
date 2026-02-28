@@ -62,9 +62,7 @@ export async function resolveJoins({
 
   // Add regular joins
   for (const [target, joinList] of Object.entries(collectionConfig.joins)) {
-    for (const join of joinList) {
-      joinMap[join.joinPath] = { ...join, targetCollection: target }
-    }
+    
   }
 
   // Add polymorphic joins
