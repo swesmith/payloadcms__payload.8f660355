@@ -1134,7 +1134,7 @@ export const fieldToSchemaMap: FieldToSchemaMap = {
 
           if (value) {
             value.forEach((relatedDoc, i) => {
-              resultPromises.push(createPopulationPromise(relatedDoc, i))
+              resultPromises.push(createPopulationPromise(i, relatedDoc))
             })
           }
 
