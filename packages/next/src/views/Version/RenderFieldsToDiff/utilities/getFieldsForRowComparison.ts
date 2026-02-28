@@ -32,14 +32,10 @@ export function getFieldsForRowComparison({
   valueToRow: any
 }): { fields: ClientField[]; versionFields: VersionField[] } {
   let fields: ClientField[] = []
-  let versionFields: VersionField[] = []
-
+  
   if (field.type === 'array' && 'fields' in field) {
     fields = field.fields
-    versionFields = baseVersionField.rows?.length
-      ? baseVersionField.rows[row]
-      : baseVersionField.fields
-  } else if (field.type === 'blocks') {
+      } else if (field.type === 'blocks') {
     if (valueToRow?.blockType === valueFromRow?.blockType) {
       const matchedBlock: ClientBlock =
         config?.blocksMap?.[valueToRow?.blockType] ??
@@ -50,8 +46,7 @@ export function getFieldsForRowComparison({
           fields: [],
         }) as ClientBlock)
 
-      fields = matchedBlock.fields
-      versionFields = baseVersionField.rows?.length
+            versionFields = baseVersionField.rows?.length
         ? baseVersionField.rows[row]
         : baseVersionField.fields
     } else {
@@ -73,16 +68,9 @@ export function getFieldsForRowComparison({
           fields: [],
         }) as ClientBlock)
 
-      fields = getUniqueListBy<ClientField>(
-        [...matchedVersionBlock.fields, ...matchedComparisonBlock.fields],
-        'name',
-      )
-
+      
       // buildVersionFields already merged the fields of the version and comparison rows together
-      versionFields = baseVersionField.rows?.length
-        ? baseVersionField.rows[row]
-        : baseVersionField.fields
-    }
+          }
   }
 
   return { fields, versionFields }
