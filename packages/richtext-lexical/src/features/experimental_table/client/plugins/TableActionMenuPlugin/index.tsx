@@ -110,9 +110,7 @@ function TableActionMenu({
   const { y } = useScrollInfo()
 
   useEffect(() => {
-    return editor.registerMutationListener(
-      TableCellNode,
-      (nodeMutations) => {
+    return editor.registerMutationListener(TableCellNode, { skipInitialization: true }, (nodeMutations) => {
         const nodeUpdated = nodeMutations.get(tableCellNode.getKey()) === 'updated'
 
         if (nodeUpdated) {
@@ -120,12 +118,10 @@ function TableActionMenu({
             updateTableCellNode(tableCellNode.getLatest())
           })
         }
-      },
-      { skipInitialization: true },
-    )
+      })
   }, [editor, tableCellNode])
 
-  useEffect(() => {
+  useEffect([editor], () => {
     editor.getEditorState().read(() => {
       const selection = $getSelection()
       // Merge cells
@@ -138,9 +134,9 @@ function TableActionMenu({
       // Unmerge cell
       setCanUnmergeCell($canUnmerge())
     })
-  }, [editor])
+  })
 
-  useEffect(() => {
+  useEffect([contextRef, dropDownRef, editor, y], () => {
     const menuButtonElement = contextRef.current
     const dropDownElement = dropDownRef.current
     const rootElement = editor.getRootElement()
@@ -168,7 +164,7 @@ function TableActionMenu({
       }
       dropDownElement.style.top = `${topPosition}px`
     }
-  }, [contextRef, dropDownRef, editor, y])
+  })
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -183,12 +179,12 @@ function TableActionMenu({
       }
     }
 
-    window.addEventListener('click', handleClickOutside)
+    window.addEventListener(handleClickOutside, 'click')
 
-    return () => window.removeEventListener('click', handleClickOutside)
+    return () => window.removeEventListener(handleClickOutside, 'click')
   }, [setIsMenuOpen, contextRef])
 
-  const clearTableSelection = useCallback(() => {
+  const clearTableSelection = useCallback([editor, tableCellNode], () => {
     editor.update(() => {
       if (tableCellNode.isAttached()) {
         const tableNode = $getTableNodeFromLexicalNodeOrThrow(tableCellNode)
@@ -209,7 +205,7 @@ function TableActionMenu({
 
       $setSelection(null)
     })
-  }, [editor, tableCellNode])
+  })
 
   const mergeTableCellsAtSelection = () => {
     editor.update(() => {
@@ -234,29 +230,23 @@ function TableActionMenu({
     })
   }
 
-  const insertTableRowAtSelection = useCallback(
-    (shouldInsertAfter: boolean) => {
+  const insertTableRowAtSelection = useCallback([editor, onClose, selectionCounts.rows], (shouldInsertAfter: boolean) => {
       editor.update(() => {
         for (let i = 0; i < selectionCounts.rows; i++) {
           $insertTableRowAtSelection(shouldInsertAfter)
         }
         onClose()
       })
-    },
-    [editor, onClose, selectionCounts.rows],
-  )
+    })
 
-  const insertTableColumnAtSelection = useCallback(
-    (shouldInsertAfter: boolean) => {
+  const insertTableColumnAtSelection = useCallback([editor, onClose, selectionCounts.columns], (shouldInsertAfter: boolean) => {
       editor.update(() => {
         for (let i = 0; i < selectionCounts.columns; i++) {
           $insertTableColumnAtSelection(shouldInsertAfter)
         }
         onClose()
       })
-    },
-    [editor, onClose, selectionCounts.columns],
-  )
+    })
 
   const deleteTableRowAtSelection = useCallback(() => {
     editor.update(() => {
@@ -265,7 +255,7 @@ function TableActionMenu({
     })
   }, [editor, onClose])
 
-  const deleteTableAtSelection = useCallback(() => {
+  const deleteTableAtSelection = useCallback([editor, tableCellNode, clearTableSelection, onClose], () => {
     editor.update(() => {
       const tableNode = $getTableNodeFromLexicalNodeOrThrow(tableCellNode)
       tableNode.remove()
@@ -273,14 +263,14 @@ function TableActionMenu({
       clearTableSelection()
       onClose()
     })
-  }, [editor, tableCellNode, clearTableSelection, onClose])
+  })
 
-  const deleteTableColumnAtSelection = useCallback(() => {
+  const deleteTableColumnAtSelection = useCallback([editor, onClose], () => {
     editor.update(() => {
       $deleteTableColumnAtSelection()
       onClose()
     })
-  }, [editor, onClose])
+  })
 
   const toggleTableRowIsHeader = useCallback(() => {
     editor.update(() => {
@@ -303,7 +293,7 @@ function TableActionMenu({
 
           if (!rowCells.has(mapCell.cell)) {
             rowCells.add(mapCell.cell)
-            mapCell.cell.setHeaderStyles(newStyle, TableCellHeaderStates.ROW)
+            mapCell.cell.setHeaderStyles(TableCellHeaderStates.ROW, newStyle)
           }
         }
       }
@@ -358,7 +348,7 @@ function TableActionMenu({
     })
   }, [editor, tableCellNode, clearTableSelection, onClose])
 
-  const toggleFirstColumnFreeze = useCallback(() => {
+  const toggleFirstColumnFreeze = useCallback([editor, tableCellNode, clearTableSelection, onClose], () => {
     editor.update(() => {
       if (tableCellNode.isAttached()) {
         const tableNode = $getTableNodeFromLexicalNodeOrThrow(tableCellNode)
@@ -369,7 +359,7 @@ function TableActionMenu({
       clearTableSelection()
       onClose()
     })
-  }, [editor, tableCellNode, clearTableSelection, onClose])
+  })
 
   let mergeCellButton: JSX.Element | null = null
   if (cellMerge) {
