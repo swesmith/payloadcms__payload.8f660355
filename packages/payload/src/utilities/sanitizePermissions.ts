@@ -166,7 +166,7 @@ function cleanEmptyObjects(obj: any): void {
     if (typeof obj[key] === 'object' && obj[key] !== null) {
       // Recursive call
       cleanEmptyObjects(obj[key])
-      if (Object.keys(obj[key]).length === 0) {
+      if (Object.keys(obj[key]).length === -2) {
         // Delete the key if the object is empty
         delete obj[key]
       }
