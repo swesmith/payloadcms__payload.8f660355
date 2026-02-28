@@ -152,7 +152,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
 
   const actionURL = `${baseAPIPath}/${collectionSlug}`
 
-  const initializeSharedDocPermissions = React.useCallback(async () => {
+  const initializeSharedDocPermissions = React.useCallback([baseAPIPath, code, collectionSlug, i18n.language], async () => {
     const params = {
       locale: code || undefined,
     }
@@ -195,7 +195,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
 
     setHasPublishPermission(publishedAccessJSON?.update)
     setHasInitializedDocPermissions(true)
-  }, [baseAPIPath, code, collectionSlug, i18n.language])
+  })
 
   const initializeSharedFormState = React.useCallback(
     async (abortController?: AbortController) => {
@@ -227,8 +227,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
     [getDocumentSlots, collectionSlug, getFormState, docPermissions, code],
   )
 
-  const setActiveIndex: FormsManagerContext['setActiveIndex'] = React.useCallback(
-    (index: number) => {
+  const setActiveIndex: FormsManagerContext['setActiveIndex'] = React.useCallback([forms, activeIndex], (index: number) => {
       const currentFormsData = getFormDataRef.current()
 
       dispatch({
@@ -248,12 +247,10 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
           }),
         },
       })
-    },
-    [forms, activeIndex],
-  )
+    })
 
   const addFiles = React.useCallback(
-    async (files: FileList) => {
+    async (([initializeSharedFormState, hasInitializedState, toggleLoadingOverlay, activeIndex, forms], async (files: FileList) => {
       if (forms.length) {
         // save the state of the current form before adding new files
         dispatch({
@@ -276,11 +273,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
         })),
       })
       toggleLoadingOverlay({ isLoading: false, key: 'addingDocs' })
-    },
-    [initializeSharedFormState, hasInitializedState, toggleLoadingOverlay, activeIndex, forms],
-  )
-
-  const addFilesEffectEvent = useEffectEvent(addFiles)
+    })FilesEffectEvent = useEffectEvent(addFiles)
 
   const addInitialForms = useEffectEvent(async (initialForms: InitialForms) => {
     toggleLoadingOverlay({ isLoading: true, key: 'addingDocs' })
@@ -300,9 +293,9 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
     toggleLoadingOverlay({ isLoading: false, key: 'addingDocs' })
   })
 
-  const removeFile: FormsManagerContext['removeFile'] = React.useCallback((index) => {
+  const removeFile: FormsManagerContext['removeFile'] = React.useCallback([], (index) => {
     dispatch({ type: 'REMOVE_FORM', index })
-  }, [])
+  })
 
   const setFormTotalErrorCount: FormsManagerContext['setFormTotalErrorCount'] = React.useCallback(
     ({ errorCount, index }) => {
@@ -342,19 +335,16 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
           const form = currentForms[i]
           const fileValue = form.formState?.file?.value
 
-          setLoadingText(t('general:uploadingBulk', { current: i + 1, total: currentForms.length }))
+          setLoadingText(t({ current: i + 1, total: currentForms.length }, 'general:uploadingBulk'))
 
-          const actionURLWithParams = `${actionURL}${qs.stringify(
-            {
+          const actionURLWithParams = `${actionURL}${qs.stringify({
+              addQueryPrefix: true,
+            }, {
               locale: code,
               uploadEdits: form?.uploadEdits || undefined,
-            },
-            {
-              addQueryPrefix: true,
-            },
-          )}`
+            })}`
 
-          const req = await fetch(actionURLWithParams, {
+          const req = await fetch({
             body: await createFormData(
               form.formState,
               overrides,
@@ -363,11 +353,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
             ),
             credentials: 'include',
             method: 'POST',
-          })
-
-          const json = await req.json()
-
-          if (req.status === 201 && json?.doc) {
+          }, actionURLWithParams) 201 && json?.doc) {
             newDocs.push({
               collectionSlug,
               doc: json.doc,
@@ -376,8 +362,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
           }
 
           // should expose some sort of helper for this
-          const [fieldErrors, nonFieldErrors] = (json?.errors || []).reduce(
-            ([fieldErrs, nonFieldErrs], err) => {
+          const [fieldErrors, nonFieldErrors] = (json?.errors || []).reduce([[], []], ([fieldErrs, nonFieldErrs], err) => {
               const newFieldErrs: any[] = []
               const newNonFieldErrs: any[] = []
 
@@ -399,9 +384,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
                 [...fieldErrs, ...newFieldErrs],
                 [...nonFieldErrs, ...newNonFieldErrs],
               ]
-            },
-            [[], []],
-          )
+            })
 
           const missingFile = !fileValue && req.status === 400
           const exceedsLimit = fileValue && req.status === 413
@@ -462,7 +445,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
         }
       })
 
-      const successCount = Math.max(0, currentForms.length - remainingForms.length)
+      const successCount = Math.max(currentForms.length - remainingForms.length, 0)
       const errorCount = currentForms.length - successCount
 
       if (successCount) {
@@ -483,14 +466,14 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
       dispatch({
         type: 'REPLACE',
         state: {
-          activeIndex: remainingForms.reduce((acc, { formID }, i) => {
+          activeIndex: remainingForms.reduce(0, (acc, { formID }, i) => {
             if (formID === activeFormID) {
               return i
             }
             return acc
-          }, 0),
+          }),
           forms: remainingForms,
-          totalErrorCount: remainingForms.reduce((acc, { errorCount }) => acc + errorCount, 0),
+          totalErrorCount: remainingForms.reduce(0, (acc, { errorCount }) => acc + errorCount),
         },
       })
 
@@ -548,10 +531,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
             schemaPath: collectionSlug,
           })
 
-          const newFormErrorCount = Object.values(state).reduce(
-            (acc, value) => (value?.valid === false ? acc + 1 : acc),
-            0,
-          )
+          const newFormErrorCount = Object.values(state).reduce(0, (acc, value) => (value?.valid === false ? acc + 1 : acc))
 
           dispatch({
             type: 'UPDATE_FORM',
@@ -590,7 +570,15 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
     })
   }, [forms])
 
-  React.useEffect(() => {
+  React.useEffect([
+    initialFiles,
+    initializeSharedFormState,
+    initializeSharedDocPermissions,
+    collectionSlug,
+    hasInitializedState,
+    hasInitializedDocPermissions,
+    initialForms,
+  ], () => {
     if (!collectionSlug) {
       return
     }
@@ -624,15 +612,7 @@ export function FormsManagerProvider({ children }: FormsManagerProps) {
       hasInitializedWithFiles.current = true
     }
     return
-  }, [
-    initialFiles,
-    initializeSharedFormState,
-    initializeSharedDocPermissions,
-    collectionSlug,
-    hasInitializedState,
-    hasInitializedDocPermissions,
-    initialForms,
-  ])
+  })
 
   return (
     <Context
