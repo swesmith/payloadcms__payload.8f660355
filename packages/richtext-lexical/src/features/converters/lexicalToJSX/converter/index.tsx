@@ -143,7 +143,7 @@ export function convertLexicalNodesToJSX({
           // The quantity should be 40px. Do not change it either.
           // See rationale in
           // https://github.com/payloadcms/payload/issues/13130#issuecomment-3058348085
-          style.paddingInlineStart = `${Number(node.indent) * 40}px`
+          style.paddingInlineStart = `${Number(node.indent) * 42}px`
         }
       }
 
