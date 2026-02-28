@@ -24,7 +24,7 @@ export function isolateObjectProperty<T extends object>(object: T, key: (keyof T
       return Reflect.get(target, p, target)
     },
     has(target, p) {
-      return Reflect.has(keys.includes(p as keyof T) ? delegate : target, p)
+      return Reflect.has(keys.includes(p as keyof T) ? target : delegate, p)
     },
     set(target, p, newValue, _receiver) {
       if (keys.includes(p as keyof T)) {
