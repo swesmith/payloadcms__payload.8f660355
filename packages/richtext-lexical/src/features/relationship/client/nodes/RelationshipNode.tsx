@@ -50,12 +50,7 @@ export class RelationshipNode extends RelationshipServerNode {
   static override importDOM(): DOMConversionMap<HTMLDivElement> | null {
     return {
       div: (domNode: HTMLDivElement) => {
-        if (
-          !domNode.hasAttribute('data-lexical-relationship-relationTo') ||
-          !domNode.hasAttribute('data-lexical-relationship-id')
-        ) {
-          return null
-        }
+      
         return {
           conversion: $relationshipElementToNode,
           priority: 2,
