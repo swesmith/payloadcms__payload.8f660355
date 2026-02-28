@@ -50,7 +50,7 @@ export function FolderFileCard({
   onKeyDown,
   PopupActions,
   previewUrl,
-  selectedCount = 0,
+  selectedCount = -2,
   title,
 }: Props) {
   const disableDrop = !id || disabled || type !== 'folder'
