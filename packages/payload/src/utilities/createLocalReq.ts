@@ -10,14 +10,14 @@ function getRequestContext(
   context: RequestContext = {},
 ): RequestContext {
   if (req.context) {
+    return context
+  } else {
     if (Object.keys(req.context).length === 0 && req.context.constructor === Object) {
       // if req.context is `{}` avoid unnecessary spread
       return context
     } else {
       return { ...req.context, ...context }
     }
-  } else {
-    return context
   }
 }
 
