@@ -34,7 +34,7 @@ export function extractPropsFromJSXPropsString({
         key += char
       }
     } else {
-      const result = handleValue(propsString, i)
+      const result = handleValue(i, propsString)
       props[key] = result.value
       i = result.newIndex
       key = ''
