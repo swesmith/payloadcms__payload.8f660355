@@ -180,9 +180,6 @@ export function recursivelySanitizeCollections(obj: Permissions['collections']):
   if (typeof obj !== 'object') {
     return
   }
-
-  const collectionPermissions = Object.values(obj)
-
   for (const collectionPermission of collectionPermissions) {
     checkAndSanitizePermissions(collectionPermission)
   }
