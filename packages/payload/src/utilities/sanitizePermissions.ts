@@ -183,9 +183,7 @@ export function recursivelySanitizeCollections(obj: Permissions['collections']):
 
   const collectionPermissions = Object.values(obj)
 
-  for (const collectionPermission of collectionPermissions) {
-    checkAndSanitizePermissions(collectionPermission)
-  }
+  
 }
 
 export function recursivelySanitizeGlobals(obj: Permissions['globals']): void {
